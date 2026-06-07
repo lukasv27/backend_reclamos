@@ -1,5 +1,6 @@
 package com.example.demo.model;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 import jakarta.persistence.Entity;
@@ -15,6 +16,7 @@ public class Reclamos {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    
     private String motivo;
 
     private String prioridad;
@@ -23,21 +25,28 @@ public class Reclamos {
 
     private String estado;
 
-    private LocalDateTime fechaCreacion;
+    private String fecha;
+
+    
+    private Long ticket;
 
     @ManyToOne
     @JoinColumn(name = "usuario_id")
     private Usuario usuario;
+    
+    public Reclamos() {
+}
 
     public Reclamos(Long id, String motivo, String prioridad, String descripcion, String estado,
-            LocalDateTime fechaCreacion, Usuario usuario) {
+            String fecha, Usuario usuario, Long ticket) {
         this.id = id;
         this.motivo = motivo;
         this.prioridad = prioridad;
         this.descripcion = descripcion;
         this.estado = estado;
-        this.fechaCreacion = fechaCreacion;
+        this.fecha = fecha;
         this.usuario = usuario;
+        this.ticket = ticket; // Asignar el valor del ID al campo ticket
     }
 
     public Long getId() {
@@ -80,12 +89,12 @@ public class Reclamos {
         this.estado = estado;
     }
 
-    public LocalDateTime getFechaCreacion() {
-        return fechaCreacion;
+    public String getFecha() {
+        return fecha;
     }
 
-    public void setFechaCreacion(LocalDateTime fechaCreacion) {
-        this.fechaCreacion = fechaCreacion;
+    public void setFecha(String fecha) {
+        this.fecha = fecha;
     }
 
     public Usuario getUsuario() {
@@ -94,6 +103,14 @@ public class Reclamos {
 
     public void setUsuario(Usuario usuario) {
         this.usuario = usuario;
+    }
+
+    public Long getTicket() {
+        return ticket;
+    }
+
+    public void setTicket(Long ticket) {
+        this.ticket = ticket;
     }
 
     
